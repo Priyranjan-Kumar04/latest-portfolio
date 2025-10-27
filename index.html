@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>priyranjan kumar — Portfolio</title>
+    <meta name="description" content="Fast, responsive portfolio showcasing projects, skills, and experience." />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+    <script>
+      // Theme init to prevent FOUC
+      (function(){
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','Ubuntu','Cantarell','Noto Sans','Helvetica Neue','Arial','"Apple Color Emoji"','"Segoe UI Emoji"','"Segoe UI Symbol"'
+              ]
+            },
+            colors: {
+              brand: {
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                200: '#c7d2fe',
+                300: '#a5b4fc',
+                400: '#818cf8',
+                500: '#6366f1',
+                600: '#4f46e5',
+                700: '#4338ca',
+                800: '#3730a3',
+                900: '#312e81'
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <meta property="og:title" content="priyranjan kumar — Portfolio" />
+    <meta property="og:description" content="Projects, skills, and experience." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#111827" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  </head>
+  <body class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100 antialiased">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-brand-600 text-white px-3 py-2 rounded">Skip to content</a>
+
+    <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a href="#" class="flex items-center gap-2 font-semibold">
+            <span class="inline-block h-6 w-6 rounded bg-brand-600"></span>
+            <span>priyranjan kumar</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
+            <a href="#projects" class="hover:text-brand-600">Projects</a>
+            <a href="#skills" class="hover:text-brand-600">Skills</a>
+            <a href="#experience" class="hover:text-brand-600">Experience</a>
+            <a href="#contact" class="hover:text-brand-600">Contact</a>
+            <button id="theme-toggle" class="ml-2 rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">
+              <svg class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="currentColor"><path d="M21.64 13a1 1 0 0 0-1.05-.14A8 8 0 0 1 11.11 4.4a1 1 0 0 0-1.25-1.25A10 10 0 1 0 22 14.69 1 1 0 0 0 21.64 13Z"/></svg>
+              <svg class="h-5 w-5 block dark:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zm10.48 14.32l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM12 4V1h-1v3h1zm0 19v-3h-1v3h1zM4 13H1v-1h3v1zm19 0h-3v-1h3v1zM6.76 19.16l-1.42 1.42-1.79-1.8 1.41-1.41 1.8 1.79zM19.16 6.76l1.4-1.4 1.8 1.79-1.41 1.41-1.79-1.8zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/></svg>
+            </button>
+          </nav>
+          <div class="md:hidden flex items-center gap-2">
+            <button id="theme-toggle-m" class="rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">
+              <svg class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="currentColor"><path d="M21.64 13a1 1 0 0 0-1.05-.14A8 8 0 0 1 11.11 4.4a1 1 0 0 0-1.25-1.25A10 10 0 1 0 22 14.69 1 1 0 0 0 21.64 13Z"/></svg>
+              <svg class="h-5 w-5 block dark:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zm10.48 14.32l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM12 4V1h-1v3h1zm0 19v-3h-1v3h1zM4 13H1v-1h3v1zm19 0h-3v-1h3v1zM6.76 19.16l-1.42 1.42-1.79-1.8 1.41-1.41 1.8 1.79zM19.16 6.76l1.4-1.4 1.8 1.79-1.41 1.41-1.79-1.8zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/></svg>
+            </button>
+            <button id="menu-toggle" class="rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5M3.75 12h16.5M3.75 18.75h16.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-2" aria-label="Mobile primary">
+          <a href="#projects" class="py-2 hover:text-brand-600">Projects</a>
+          <a href="#skills" class="py-2 hover:text-brand-600">Skills</a>
+          <a href="#experience" class="py-2 hover:text-brand-600">Experience</a>
+          <a href="#contact" class="py-2 hover:text-brand-600">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/60 to-transparent dark:from-brand-900/20"></div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div class="grid md:grid-cols-2 items-center gap-10">
+            <div>
+              <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+                Hi, I'm <span class="text-brand-600">Priyranjan Kumar</span>
+              </h1>
+              <div class="mt-4 space-y-3 text-slate-600 dark:text-slate-300">
+                <p class="text-lg">Hi, I’m Priyranjan Kumar, a passionate Web Developer and Frontend Designer with hands-on experience in creating responsive, user-friendly websites. I enjoy turning ideas into interactive digital experiences using technologies like HTML, CSS, JavaScript, and React. I’ve worked on several projects focusing on design precision, clean code, and performance optimization.</p>
+                <p>I’m constantly learning new tools and frameworks to stay updated with modern web trends. My goal is to build impactful digital solutions that combine creativity and functionality.</p>
+                <p>When I’m not coding, I explore UI/UX design trends, optimize my projects, and contribute to open-source ideas.</p>
+              </div>
+              <div class="mt-6 flex gap-3">
+                <a href="#projects" class="inline-flex items-center gap-2 rounded-md bg-brand-600 px-4 py-2 text-white shadow hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-600">
+                  View Projects
+                </a>
+                <a href="#contact" class="inline-flex items-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  Contact Me
+                </a>
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="aspect-square w-56 sm:w-72 md:w-80 lg:w-96 rounded-full p-2 bg-gradient-to-br from-brand-50 to-slate-100 dark:from-slate-800 dark:to-slate-700 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <img src="./assets/photo/hero.jpg" alt="Hero photo of priyranjan kumar" loading="eager" class="w-full h-full rounded-full object-contain bg-white dark:bg-slate-900">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex items-end justify-between">
+          <h2 class="text-2xl sm:text-3xl font-bold">Projects</h2>
+          <button id="projects-toggle" type="button" class="text-brand-600 hover:text-brand-700" aria-expanded="false" aria-controls="more-projects">See all</button>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/temprature.png" alt="Temperature Converter screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">Temperature Converter</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Converts Celsius, Fahrenheit, and Kelvin with real-time accuracy.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/oasis-infobyte_LV-1_T-3-_Temprature_conveter_web/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/oasis-infobyte_LV-1_T-3-_Temprature_conveter_web" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/portfolio.png" alt="Portfolio Website screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">Portfolio Website</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Clean, modern portfolio showcasing personal details, skills, and projects.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/portfolio/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/portfolio" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/ninja.png" alt="NinjaCode Clone screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">NinjaCode Clone</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Replicates a coding platform layout with a fully responsive UI.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/Priyranjan-Kumar04-codexintern_task2_coding_Ninjas_Clone/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/Priyranjan-Kumar04-codexintern_task2_coding_Ninjas_Clone" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <div id="more-projects" class="hidden contents">
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/landing.png" alt="Landing Pages screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">Landing Pages</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Multiple engaging, visually appealing pages focused on UX and layout.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/codsoft_Lv1_T2_Landing_page/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/codsoft_Lv1_T2_Landing_page" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/todo.png" alt="To-Do List App screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">To-Do List App</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Manage tasks with add, edit, and delete operations efficiently.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/codealpha_task_2_toDoList/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/codealpha_task_2_toDoList" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/calculator.png" alt="Calculator App screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">Calculator App</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Performs basic arithmetic with an intuitive, simple interface.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/codsoft_Lv1_T3_Calculator/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/codsoft_Lv1_T3_Calculator" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow transition-shadow">
+            <img src="./assets/photo/ageCalculator.png" alt="Age Calculator screenshot" loading="lazy" class="h-44 w-full object-cover">
+            <div class="p-4">
+              <h3 class="font-semibold group-hover:text-brand-600">Age Calculator</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Calculates exact age from a birthdate with years, months, and days.</p>
+              <div class="mt-3 flex items-center gap-3 text-sm">
+                <a href="https://priyranjan-kumar04.github.io/codealpha_task_1_ageCalculator/" class="text-brand-600 hover:text-brand-700">Live</a>
+                <a href="https://github.com/Priyranjan-Kumar04/codealpha_task_1_ageCalculator" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Code</a>
+              </div>
+            </div>
+          </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold">Skills</h2>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-sm">HTML</span>
+          <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-sm">CSS / Tailwind</span>
+          <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-sm">JavaScript</span>
+          <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-sm">Accessibility</span>
+          <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-sm">Performance</span>
+        </div>
+      </section>
+
+      <section id="experience" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold">Experience</h2>
+        <ol class="mt-6 relative border-s border-slate-200 dark:border-slate-800">
+          <li class="mb-10 ms-4">
+            <div class="absolute w-3 h-3 bg-brand-600 rounded-full mt-1.5 -start-1.5 border border-white dark:border-slate-900"></div>
+            <time class="mb-1 text-sm text-slate-500 dark:text-slate-400">2023 — Present</time>
+            <h3 class="text-lg font-semibold">Front-end Developer, Company</h3>
+            <p class="text-slate-600 dark:text-slate-400">Built performant landing pages and design systems.</p>
+          </li>
+          <li class="mb-10 ms-4">
+            <div class="absolute w-3 h-3 bg-brand-600 rounded-full mt-1.5 -start-1.5 border border-white dark:border-slate-900"></div>
+            <time class="mb-1 text-sm text-slate-500 dark:text-slate-400">2021 — 2023</time>
+            <h3 class="text-lg font-semibold">Web Designer, Studio</h3>
+            <p class="text-slate-600 dark:text-slate-400">Responsive designs and WCAG-compliant UI.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">Get in touch</h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Have a project or want to say hi? Reach me via email.</p>
+            <div class="mt-6 flex gap-3">
+              <a href="mailto:you@example.com" class="inline-flex items-center rounded-md bg-brand-600 px-4 py-2 text-white hover:bg-brand-700">Email Me</a>
+              <a href="./assets/photo/resume.pdf" download class="inline-flex items-center rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Download Resume</a>
+            </div>
+          </div>
+          <form class="space-y-3" onsubmit="return false" aria-labelledby="contact-form-heading">
+            <h3 id="contact-form-heading" class="text-lg font-semibold">Quick message</h3>
+            <div>
+              <label for="name" class="block text-sm">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" class="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" placeholder="Your name">
+            </div>
+            <div>
+              <label for="email" class="block text-sm">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" class="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="message" class="block text-sm">Message</label>
+              <textarea id="message" name="message" rows="4" class="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" placeholder="What's up?"></textarea>
+            </div>
+            <button type="submit" class="inline-flex items-center rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 hover:opacity-90">Send (disabled)</button>
+            <p class="text-xs text-slate-500">For a functional form, connect to a service like Netlify Forms or Formspree.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <p>© <span id="y"></span> priyranjan kumar</p>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="GitHub" class="hover:text-brand-600">GitHub</a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-brand-600">LinkedIn</a>
+          <a href="#" aria-label="Twitter" class="hover:text-brand-600">X</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="./assets/js/main.js"></script>
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
